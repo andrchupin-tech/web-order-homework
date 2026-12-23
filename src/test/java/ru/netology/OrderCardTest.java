@@ -28,7 +28,6 @@ public class OrderCardTest {
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--no-sandbox");
         options.addArguments("--headless=new");
-        options.addArguments("--window-size=1920,1080");
         driver = new ChromeDriver(options);
         driver.get("http://localhost:9999");
     }
@@ -42,12 +41,13 @@ public class OrderCardTest {
 
     @Test
     void shouldSubmitOrder() {
-        driver.findElement(By.cssSelector("input[name='name']")).sendKeys("Иванов Иван");
-        driver.findElement(By.cssSelector("input[name='phone']")).sendKeys("+79991234567");
-        driver.findElement(By.cssSelector("span.checkbox__box")).click();
+        driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иванов Иван");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+79991234567");
+        driver.findElement(By.cssSelector("[data-test-id='agreement'] .checkbox__box")).click();
         driver.findElement(By.cssSelector("button")).click();
 
-        WebElement success = driver.findElement(By.cssSelector("h2, .order-success, [data-test-id='order-success']"));
+        WebElement success = driver.findElement(By.cssSelector("[data-test-id='order-success']"));
         assertTrue(success.isDisplayed());
+        assertTrue(success.getText().contains("Ваша заявка успешно отправлена"));
     }
 }
