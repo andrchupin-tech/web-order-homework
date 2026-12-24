@@ -14,12 +14,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
       - name: Start SUT in background
         run: |
-          java -jar ./artifacts/app-order.jar
+          nohup java -jar ./artifacts/app-order.jar > sut.log 2>&1 &
+          sleep 10
+          cat sut.log
 
       - name: Build and Test with Gradle
         run: ./gradlew test --info -Dselenide.headless=true
